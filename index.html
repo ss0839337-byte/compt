@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>💻 COMPUTER RECEIVER</h1>
+<h2 id="result">Waiting scan...</h2>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import { getDatabase, ref, onChildAdded } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDRjxTBzKThncyAfFW5RC5_0c7m2D9kFe8",
+  authDomain: "scanner-attendance-3516a.firebaseapp.com",
+  projectId: "scanner-attendance-3516a",
+  storageBucket: "scanner-attendance-3516a.firebasestorage.app",
+  messagingSenderId: "300829653261",
+  appId: "1:300829653261:web:d3e7cfdabb779852d4d844",
+  measurementId: "G-3GP530EQ7R"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+onChildAdded(ref(db,"scans"), snap=>{
+  document.getElementById("result").innerText="Scanned: "+snap.val();
+});
+</script>
+</body>
+</html>
